@@ -2,10 +2,9 @@
 --  SCRIPT DE CREACION DE BASE DE DATOS - DULCE EZEIZA
 -- ============================================================
 --  Como usarlo:
---   1. En SQL Server Management Studio, crear la base DulceEzeiza
---      (o dejar que la cree la primera linea de abajo).
---   2. Abrir una New Query sobre esa base.
---   3. Pegar este script y ejecutar (F5).
+--   1. En SQL Server Management Studio, abrir una New Query
+--      (no hace falta elegir base: el script crea DulceEzeiza si no existe).
+--   2. Pegar este script y ejecutar (F5).
 --
 -- ============================================================
 
@@ -71,7 +70,7 @@ CREATE TABLE Productos (
 GO
 
 -- ------------------------------------------------------------
---  Tabla: Consultas (mensajes de contacto de los clientes)
+--  Tabla: Consultas (mensajes de contacto de los visitantes)
 -- ------------------------------------------------------------
 CREATE TABLE Consultas (
     id INT IDENTITY(1,1) PRIMARY KEY,
@@ -304,4 +303,40 @@ INSERT INTO Novedades (titulo, resumen, contenido, imagenUrl, fechaPublicacion, 
  N'Llegó nuestro café en grano de especialidad, para llevar a casa.',
  N'Ahora podés llevarte a casa el mismo café que servimos en el local: café de especialidad en grano, en bolsa de 500g.',
  NULL, DATEADD(DAY, -30, SYSUTCDATETIME()), 1, (SELECT id FROM Productos WHERE nombre = N'Café en Grano 500g'));
+GO
+
+-- ------------------------------------------------------------
+--  Imagenes de los productos 
+-- ------------------------------------------------------------
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/pan-frances.svg', 0 FROM Productos WHERE nombre = N'Pan Francés';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/pan-de-campo.svg', 0 FROM Productos WHERE nombre = N'Pan de Campo';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/pan-lactal.svg', 0 FROM Productos WHERE nombre = N'Pan Lactal';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/pan-de-salvado.svg', 0 FROM Productos WHERE nombre = N'Pan de Salvado';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/medialunas-de-manteca.svg', 0 FROM Productos WHERE nombre = N'Medialunas de Manteca';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/medialunas-de-manteca-2.svg', 1 FROM Productos WHERE nombre = N'Medialunas de Manteca';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/medialunas-de-grasa.svg', 0 FROM Productos WHERE nombre = N'Medialunas de Grasa';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/vigilantes.svg', 0 FROM Productos WHERE nombre = N'Vigilantes';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/sacramentos.svg', 0 FROM Productos WHERE nombre = N'Sacramentos';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/torta-de-chocolate.svg', 0 FROM Productos WHERE nombre = N'Torta de Chocolate';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/torta-selva-negra.svg', 0 FROM Productos WHERE nombre = N'Torta Selva Negra';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/tarta-de-manzana.svg', 0 FROM Productos WHERE nombre = N'Tarta de Manzana';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/cheesecake-de-frutos-rojos.svg', 0 FROM Productos WHERE nombre = N'Cheesecake de Frutos Rojos';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/alfajor-de-maicena.svg', 0 FROM Productos WHERE nombre = N'Alfajor de Maicena';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/lemon-pie-individual.svg', 0 FROM Productos WHERE nombre = N'Lemon Pie Individual';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/brownie.svg', 0 FROM Productos WHERE nombre = N'Brownie';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/cupcake-de-vainilla.svg', 0 FROM Productos WHERE nombre = N'Cupcake de Vainilla';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/pan-sin-gluten.svg', 0 FROM Productos WHERE nombre = N'Pan Sin Gluten';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/torta-sin-gluten-de-naranja.svg', 0 FROM Productos WHERE nombre = N'Torta Sin Gluten de Naranja';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/cafe-en-grano.svg', 0 FROM Productos WHERE nombre = N'Café en Grano 500g';
+INSERT INTO ImagenesProducto (productoId, url, orden) SELECT id, N'/img/productos/limonada-casera.svg', 0 FROM Productos WHERE nombre = N'Limonada Casera 1L';
+GO
+
+-- ------------------------------------------------------------
+--  Imagenes de las novedades de ejemplo (se buscan por titulo).
+-- ------------------------------------------------------------
+UPDATE Novedades SET imagenUrl = N'/img/sitio/torta-de-cumple.svg' WHERE titulo = N'¡Cumplimos 10 años!';
+UPDATE Novedades SET imagenUrl = N'/img/productos/torta-de-chocolate.svg' WHERE titulo = N'Día de la Madre';
+UPDATE Novedades SET imagenUrl = N'/img/productos/torta-sin-gluten-de-naranja.svg' WHERE titulo = N'Nueva torta sin TACC';
+UPDATE Novedades SET imagenUrl = N'/img/productos/medialunas-de-manteca.svg' WHERE titulo = N'Ahora abrimos los domingos';
+UPDATE Novedades SET imagenUrl = N'/img/productos/cafe-en-grano.svg' WHERE titulo = N'Café de especialidad';
 GO

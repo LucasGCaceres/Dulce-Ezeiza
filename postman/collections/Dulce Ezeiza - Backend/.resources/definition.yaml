@@ -6,9 +6,9 @@ variables:
   adminPassword: Admin123!
   adminPasswordNueva: AdminNueva456!
   categoriaSeedId: "1"
-  categoriaSeedNombre: Panaderia
+  categoriaSeedNombre: Panadería
   productoSeedId: "1"
-  productoSeedNombre: Pan Frances
+  productoSeedNombre: Pan Francés
   tokenAdmin: ""
   telefonoPrueba: ""
   categoriaId: ""

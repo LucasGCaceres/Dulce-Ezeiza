@@ -38,7 +38,7 @@ backend/
 │   └── api/                  # Un archivo de rutas por entidad
 ├── middlewares/
 │   ├── Autorizacion.middlewares.js  # verificarToken y verificarAdmin
-│   └── RateLimit.middlewares.js     # Limites de pedidos por IP (login, recuperacion, consultas)
+│   ├── RateLimit.middlewares.js     # Limites de pedidos por IP (login, recuperacion, consultas)
 │   └── Origen.middlewares.js        # verificarOrigen: solo acepta pedidos del frontend
 ├── database-scripts/
 │   └── crear-base.sql       # Script de creación de la base desde cero
@@ -110,7 +110,7 @@ Nada de esto es la seguridad real: cualquiera puede escribir `/admin` en el nave
 
 ## Cómo levantar el proyecto
 
-Versión resumida (para el paso a paso completo, con troubleshooting, ver el manual de instalación). Hacen falta Node.js (versión 20 o superior) y SQL Server.
+Versión resumida (para el paso a paso completo, con troubleshooting, ver el manual de instalación). Hacen falta Node.js (20.19 o superior, o 22.12 o superior) y SQL Server.
 
 **Base de datos**
 
@@ -247,7 +247,7 @@ El administrador gestiona las consultas desde el panel (`/admin/consultas`), con
 
 Una consulta que se resuelve con una sola respuesta puede pasar directo de `pendiente` a `cerrada`, y una cerrada se puede reabrir si el visitante vuelve a escribir. Las transiciones las decide el administrador; el backend solo valida que el estado sea uno de los tres.
 
-**El panel no es un sistema de mensajería, a propósito.** Para responder, el panel abre el cliente de correo del administrador (link `mailto:`) con el destinatario, el asunto y el mensaje original ya completos, y la conversación sigue por mail. Por eso la respuesta no se guarda en la base: el panel sirve para no perder consultas y saber cuáles faltan atender, y el mail es donde ocurre la conversación. La contracara es que el sistema no ve esos mails, así que el estado depende de que el administrador lo actualice a mano.
+**El panel no es un sistema de mensajería, a propósito.** Para responder, el panel abre la pantalla de "redactar" de Gmail con la cuenta del local (`CUENTA_DEL_LOCAL` en `AdminConsultas.jsx`), con el destinatario, el asunto ("Re: ...") y el mensaje original citado ya completos, y la conversación sigue por mail. Por eso la respuesta no se guarda en la base: el panel sirve para no perder consultas y saber cuáles faltan atender, y el mail es donde ocurre la conversación. La contracara es que el sistema no ve esos mails, así que el estado depende de que el administrador lo actualice a mano.
 
 Se descartó mandar un mail automático de confirmación al visitante: el email que escribe en el formulario no está verificado, así que cualquiera podría usar el formulario para mandarle mails a un tercero.
 

@@ -145,11 +145,7 @@ exports.resetearPassword = async function (req, res) {
     if (!passwordValida(passwordNueva)) {
         return res.status(400).json({ mensaje: `La contraseña nueva tiene que tener al menos ${LARGO_MINIMO_PASSWORD} caracteres` });
     }
-
-    if (!passwordValida(passwordNueva)) {
-        return res.status(400).json({ mensaje: `La contraseña nueva tiene que tener al menos ${LARGO_MINIMO_PASSWORD} caracteres` });
-    }
-
+    
     try {
         await usuarioService.resetearPassword(email, token, passwordNueva);
         return res.status(200).json({ mensaje: 'Contraseña actualizada correctamente' });
