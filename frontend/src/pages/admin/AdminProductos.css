@@ -54,3 +54,21 @@
   justify-content: flex-end;
   gap: 14px;
 }
+
+/* ---------- Tablet y celular (768px o menos) ---------- */
+
+@media (max-width: 768px) {
+  .admin-productos-encabezado {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Buscar arriba y los dos filtros lado a lado debajo. */
+  .admin-productos-filtros {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .admin-productos-buscar {
+    grid-column: 1 / -1;
+  }
+}

@@ -278,3 +278,41 @@
   font-weight: 700;
   color: var(--color-error);
 }
+
+/* ---------- Tablet y celular (768px o menos) ---------- */
+
+@media (max-width: 768px) {
+  /* La lista y el detalle se apilan: primero la lista, después el detalle. */
+  .consultas-columnas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* En celular la lista no tiene altura propia: la página scrollea entera. */
+  .consultas-lista {
+    max-height: none;
+  }
+
+  .consultas-pestanas {
+    flex-wrap: wrap;
+  }
+
+  .consultas-pestana {
+    padding: 0 14px;
+  }
+
+  .consulta-detalle {
+    padding: 18px;
+  }
+
+  .consulta-detalle-encabezado {
+    flex-direction: column;
+  }
+
+  .consulta-detalle-asunto {
+    font-size: 1.35rem;
+  }
+
+  .consulta-datos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
