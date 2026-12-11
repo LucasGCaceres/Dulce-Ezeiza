@@ -391,6 +391,7 @@ El frontend se probó de punta a punta contra el backend real: cada pantalla del
 
 ## Otros documentos
 
+- **Descripción funcional:** qué hace el sistema, cumplimiento de los requerimientos de la consigna y decisiones de diseño.
 - **Manual de instalación:** paso a paso detallado para levantar el entorno desde cero (SQL Server Express, SSMS, variables de entorno, troubleshooting).
 - **Modelo de datos:** diagrama entidad-relación de las tablas y sus relaciones.
 - **Diagrama de navegación:** flujo de pantallas del sitio público y del panel de administración.
@@ -415,12 +416,12 @@ El frontend se probó de punta a punta contra el backend real: cada pantalla del
 - Envío de mails reales (Gmail), con Ethereal como alternativa de prueba.
 - Varias fotos por producto, ordenables, y productos destacados en el inicio.
 - Frontend que funciona también sin backend (datos de prueba), para desarrollar y demostrar sin depender de la base.
-- Panel que se adapta a distintos tamaños de pantalla de computadora.
+- Sitio y panel adaptados a celulares, tablets y computadoras.
 - Middleware de autorización que valida no solo autenticación sino también el rol correspondiente a cada ruta.
 - Límite de pedidos por IP en login, recuperación de contraseña y formulario de consultas.
 - Restricción de origen: la API solo acepta pedidos del frontend.
 - Validación estricta del formulario público (tipos, espacios, formato de email, largos máximos), con todos los errores devueltos juntos.
-- Ciclo de vida de consultas tipo ticket (pendiente / respondida / cerrada), con respuesta por mail desde el panel.
+- Ciclo de vida de consultas tipo ticket (pendiente / respondida / cerrada). La respuesta se escribe en Gmail desde un botón del panel, que abre el mensaje con el asunto y el texto original ya cargados.
 - Endurecimiento de seguridad más allá de lo básico: el hash de contraseña y el código de recuperación nunca viajan en ninguna respuesta HTTP, los errores internos nunca se exponen crudos al cliente.
 - Reglas de integridad de datos: no se puede borrar una categoría o un producto que todavía tiene historial asociado.
 - Múltiples imágenes por producto (URLs, sin subida de archivos), con endpoints para agregar, borrar y reordenar de a una o en lote.
@@ -428,7 +429,5 @@ El frontend se probó de punta a punta contra el backend real: cada pantalla del
 
 ### Mejoras a futuro
 
-- Versión del sitio para celulares y tablets (los puntos de corte ya están definidos en los estilos).
 - Subida real de archivos para las fotos, en lugar de URLs.
 - Segundo factor para el login del administrador (código por mail), reutilizando el mecanismo de recuperar contraseña.
-- Extras opcionales: dashboard de métricas, buscador avanzado, promociones.
